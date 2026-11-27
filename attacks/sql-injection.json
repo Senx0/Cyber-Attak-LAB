@@ -1,0 +1,26 @@
+{"id":"sql-injection","name":{"ar":"حقن SQL","en":"SQL Injection"},"category":{"ar":"تطبيقات الويب","en":"Web applications"},"difficulty":"medium","featured":true,"tags":["database","web","sqli"],
+"summary":{"ar":"إدخال مُدخلات خبيثة تغيّر استعلام قاعدة البيانات.","en":"Malicious input that alters a database query."},
+"definition":{"ar":"يحدث حقن SQL عندما يُدمج مُدخل المستخدم مباشرة في استعلام قاعدة البيانات دون معالجة آمنة، فيغيّر المهاجم منطق الاستعلام.","en":"SQL injection occurs when user input is concatenated into a database query without safe handling, letting an attacker change the query logic."},
+"objectives":[{"ar":"قراءة بيانات غير مصرح بها","en":"Read unauthorized data"},{"ar":"تجاوز تسجيل الدخول","en":"Bypass authentication"},{"ar":"تعديل البيانات","en":"Modify data"}],
+"lifecycle":[{"name":{"ar":"اكتشاف نقطة الإدخال","en":"Find an input point"},"desc":{"ar":"البحث عن حقل يصل إلى الاستعلام.","en":"Look for a field that reaches a query."}},{"name":{"ar":"اختبار السلوك","en":"Probe behavior"},"desc":{"ar":"ملاحظة الأخطاء أو الاختلافات في الاستجابة.","en":"Observe errors or response differences."}},{"name":{"ar":"الاستغلال","en":"Exploit"},"desc":{"ar":"استخراج بيانات أو تجاوز المصادقة.","en":"Extract data or bypass authentication."}}],
+"iocs":[{"ar":"أخطاء SQL في السجلات","en":"SQL errors in logs"},{"ar":"علامات اقتباس وكلمات مثل UNION في الطلبات","en":"Quotes and keywords like UNION in requests"},{"ar":"ارتفاع مفاجئ في حجم الاستجابات","en":"Sudden jump in response size"}],
+"detection":[{"ar":"قواعد WAF","en":"WAF rules"},{"ar":"مراقبة سجلات قاعدة البيانات والتطبيق","en":"Monitor database and application logs"}],
+"impact":{"ar":"تسرّب بيانات العملاء وفقدان سلامة البيانات.","en":"Customer data leakage and loss of data integrity."},
+"mitigation":[{"ar":"استعلامات معدّة مسبقًا (Parameterized)","en":"Parameterized queries"},{"ar":"أقل الصلاحيات لحساب قاعدة البيانات","en":"Least-privilege database account"},{"ar":"التحقق من المدخلات وإخفاء رسائل الخطأ","en":"Input validation and hidden error messages"}],
+"mitre":[{"id":"T1190","name":"Exploit Public-Facing Application"}],
+"references":[{"title":"OWASP – SQL Injection Prevention Cheat Sheet","url":"https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"},{"title":"MITRE ATT&CK T1190","url":"https://attack.mitre.org/techniques/T1190/"}],
+"scenario":{"title":{"ar":"تنبيه على نموذج تسجيل الدخول","en":"Alert on the login form"},
+"defense":[{"ar":"استبدل دمج النصوص باستعلامات معدّة مسبقًا","en":"Replace string concatenation with parameterized queries"},{"ar":"فعّل قاعدة WAF مؤقتة وراجع السجلات","en":"Enable a temporary WAF rule and review logs"},{"ar":"قلّص صلاحيات حساب قاعدة البيانات","en":"Reduce database account privileges"}],
+"steps":[
+{"id":"s1","context":{"ar":"ظهر هذا التنبيه (بيانات وهمية) على متجر إلكتروني تجريبي. ما أول إجراء؟","en":"This alert (mock data) appears for a demo web shop. First action?"},
+"artifact":"[ALERT 02:14] WAF: suspicious pattern on /login\nPOST user=' OR '1'='1' --  pass=x\nApp log: syntax error near \"'\" at line 1\nsrc=198.51.100.23 (documentation IP)",
+"choices":[
+{"text":{"ar":"أحذف التنبيه لأنه غالبًا إنذار كاذب","en":"Dismiss it as a likely false positive"},"correct":false,"points":0,"next":"end","feedback":{"ar":"خطأ SQL في سجل التطبيق يعني أن المُدخل وصل للاستعلام فعلًا؛ يجب التحقيق.","en":"A SQL error in the app log means input reached the query; this needs investigation."}},
+{"text":{"ar":"أحقق في السجلات وأفعّل حظر المصدر مؤقتًا","en":"Investigate logs and temporarily block the source"},"correct":true,"points":2,"next":"s2","feedback":{"ar":"جيد: الاحتواء السريع مع الحفاظ على الأدلة.","en":"Good: quick containment while preserving evidence."}},
+{"text":{"ar":"أوقف الموقع بالكامل وأحذف السجلات","en":"Shut the whole site down and delete the logs"},"correct":false,"points":0,"next":"end","feedback":{"ar":"حذف السجلات يُتلف الأدلة. أوقف ما يلزم فقط واحتفظ بالسجلات.","en":"Deleting logs destroys evidence. Contain only what is needed and keep logs."}}]},
+{"id":"s2","context":{"ar":"أكدت المراجعة أن الاستعلام يُبنى بدمج النصوص. ما الإصلاح الجذري؟","en":"Review confirms the query is built by string concatenation. What is the root fix?"},
+"artifact":"query = \"SELECT * FROM users WHERE name='\" + user + \"'\"",
+"choices":[
+{"text":{"ar":"منع علامة الاقتباس فقط في الحقل","en":"Just block the quote character in the field"},"correct":false,"points":0,"next":"end","feedback":{"ar":"الترشيح وحده هش ويمكن الالتفاف عليه.","en":"Filtering alone is brittle and can be bypassed."}},
+{"text":{"ar":"استخدام استعلامات معدّة مسبقًا مع ربط المعاملات","en":"Use parameterized queries with bound parameters"},"correct":true,"points":3,"next":"end","feedback":{"ar":"صحيح: فصل الشيفرة عن البيانات يزيل أصل المشكلة.","en":"Correct: separating code from data removes the root cause."}}]}
+]}}

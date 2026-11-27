@@ -1,0 +1,26 @@
+{"id":"phishing","name":{"ar":"التصيّد الاحتيالي","en":"Phishing"},"category":{"ar":"هندسة اجتماعية","en":"Social engineering"},"difficulty":"easy","featured":true,"tags":["email","credentials","تصيد"],
+"summary":{"ar":"رسائل مزيفة تخدعك لكشف بياناتك أو فتح مرفق ضار.","en":"Fake messages that trick you into revealing data or opening a malicious attachment."},
+"definition":{"ar":"التصيّد هجوم هندسة اجتماعية ينتحل فيه المهاجم جهة موثوقة لدفع الضحية إلى الضغط على رابط أو إدخال بيانات أو فتح ملف.","en":"Phishing is a social-engineering attack where the attacker impersonates a trusted party to make the victim click a link, enter credentials or open a file."},
+"objectives":[{"ar":"سرقة بيانات الدخول","en":"Steal credentials"},{"ar":"تثبيت برمجية خبيثة","en":"Deliver malware"},{"ar":"الاحتيال المالي","en":"Financial fraud"}],
+"lifecycle":[{"name":{"ar":"الاستطلاع","en":"Reconnaissance"},"desc":{"ar":"جمع أسماء وبريد الموظفين.","en":"Collect employee names and emails."}},{"name":{"ar":"التسليم","en":"Delivery"},"desc":{"ar":"إرسال رسالة مقنعة برابط مزيف.","en":"Send a convincing message with a fake link."}},{"name":{"ar":"الاستغلال","en":"Exploitation"},"desc":{"ar":"الضحية تدخل بياناتها في صفحة مزيفة.","en":"Victim submits credentials on a fake page."}},{"name":{"ar":"الاستخدام","en":"Use of access"},"desc":{"ar":"استخدام الحساب للتحرك داخل المؤسسة.","en":"Use the account to move inside the organization."}}],
+"iocs":[{"ar":"نطاق مرسل يشبه النطاق الحقيقي","en":"Look-alike sender domain"},{"ar":"رابط لا يطابق النص الظاهر","en":"Link target differs from display text"},{"ar":"استعجال وتهديد بإغلاق الحساب","en":"Urgency and account-closure threats"}],
+"detection":[{"ar":"فحص ترويسات البريد (SPF/DKIM/DMARC)","en":"Inspect email headers (SPF/DKIM/DMARC)"},{"ar":"تحليل الروابط في بوابة البريد","en":"URL analysis at the mail gateway"},{"ar":"زر الإبلاغ للمستخدمين","en":"User report button"}],
+"impact":{"ar":"اختراق حسابات، تسرّب بيانات، وقد يمهّد لبرمجيات الفدية.","en":"Account takeover, data leaks, and often a path to ransomware."},
+"mitigation":[{"ar":"مصادقة متعددة العوامل","en":"Multi-factor authentication"},{"ar":"تدريب دوري للموظفين","en":"Regular awareness training"},{"ar":"تفعيل DMARC وتصفية البريد","en":"Enable DMARC and mail filtering"}],
+"mitre":[{"id":"T1566","name":"Phishing"},{"id":"T1078","name":"Valid Accounts"}],
+"references":[{"title":"CISA – Avoiding Social Engineering and Phishing","url":"https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks"},{"title":"MITRE ATT&CK T1566","url":"https://attack.mitre.org/techniques/T1566/"}],
+"scenario":{"title":{"ar":"رسالة «تحديث كلمة المرور» العاجلة","en":"The urgent “password update” email"},
+"defense":[{"ar":"أبلغ فريق الأمن واحتفظ بالرسالة كدليل","en":"Report to the security team and keep the email as evidence"},{"ar":"غيّر كلمة المرور فورًا وفعّل MFA","en":"Reset the password immediately and enable MFA"},{"ar":"احظر النطاق المشبوه في بوابة البريد","en":"Block the suspicious domain at the mail gateway"}],
+"steps":[
+{"id":"s1","context":{"ar":"وصلتك الرسالة التالية (خيالية). ماذا تفعل؟","en":"You receive this (fictional) email. What do you do?"},
+"artifact":"From: IT Support <helpdesk@examp1e-corp.test>\nSubject: URGENT: password expires in 1 hour\n\nClick https://login.examp1e-corp.test/verify to keep your account.",
+"choices":[
+{"text":{"ar":"أضغط الرابط وأحدّث كلمة المرور بسرعة","en":"Click the link and update the password quickly"},"correct":false,"points":0,"next":"s2","feedback":{"ar":"النطاق examp1e يستبدل الحرف l بالرقم 1، والاستعجال علامة تصيّد.","en":"The domain examp1e swaps the letter l for the digit 1, and the urgency is a red flag."}},
+{"text":{"ar":"أتجاهل الرسالة دون أي إجراء","en":"Ignore it and do nothing"},"correct":false,"points":1,"next":"end","feedback":{"ar":"التجاهل آمن لك لكن زملاءك قد يقعون في الفخ؛ الإبلاغ هو الأفضل.","en":"Safe for you, but colleagues may fall for it; reporting is better."}},
+{"text":{"ar":"أتحقق من النطاق وأبلغ فريق الأمن عبر الزر الرسمي","en":"Check the domain and report it via the official button"},"correct":true,"points":3,"next":"end","feedback":{"ar":"ممتاز: لاحظت النطاق المقلّد وساعدت في حماية الجميع.","en":"Excellent: you spotted the spoofed domain and helped protect everyone."}}]},
+{"id":"s2","context":{"ar":"فتحت الرابط وظهرت صفحة تطلب اسم المستخدم وكلمة المرور. ما التصرف الآن؟","en":"The link opened a page asking for username and password. What now?"},
+"artifact":"GET /verify HTTP/1.1\nHost: login.examp1e-corp.test\n[mock] form: username, password",
+"choices":[
+{"text":{"ar":"أدخل بياناتي لإنهاء الأمر","en":"Enter my credentials to finish"},"correct":false,"points":0,"next":"end","feedback":{"ar":"الآن أصبحت بياناتك لدى المهاجم. غيّر كلمة المرور فورًا وبلّغ الأمن.","en":"The attacker now has your credentials. Reset your password and notify security at once."}},
+{"text":{"ar":"أغلق الصفحة دون إدخال شيء وأبلغ الأمن","en":"Close the page without entering anything and report it"},"correct":true,"points":3,"next":"end","feedback":{"ar":"قرار سليم: لم تُسرَّب بيانات، وتقرير الحادثة يساعد في الاحتواء.","en":"Right call: no data leaked, and reporting helps containment."}}]}
+]}}

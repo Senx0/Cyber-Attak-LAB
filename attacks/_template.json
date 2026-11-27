@@ -1,0 +1,11 @@
+{"id":"unique-slug","name":{"ar":"","en":""},"category":{"ar":"","en":""},"difficulty":"easy|medium|hard","featured":false,"tags":[],
+"summary":{"ar":"","en":""},"definition":{"ar":"","en":""},
+"objectives":[{"ar":"","en":""}],
+"lifecycle":[{"name":{"ar":"","en":""},"desc":{"ar":"","en":""}}],
+"iocs":[{"ar":"","en":""}],"detection":[{"ar":"","en":""}],"impact":{"ar":"","en":""},"mitigation":[{"ar":"","en":""}],
+"mitre":[{"id":"T0000","name":""}],
+"references":[{"title":"","url":"https://"}],
+"scenario":{"title":{"ar":"","en":""},"defense":[{"ar":"","en":""}],
+"steps":[{"id":"s1","context":{"ar":"","en":""},"artifact":"fictional log/email text","choices":[
+{"text":{"ar":"","en":""},"correct":true,"points":3,"next":"end","feedback":{"ar":"","en":""}},
+{"text":{"ar":"","en":""},"correct":false,"points":0,"next":"s2","feedback":{"ar":"","en":""}}]}]}}
